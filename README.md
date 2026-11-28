@@ -11,7 +11,7 @@
 المتطلبات: Python 3.10 أو أحدث. مفيش أي خدمات مدفوعة أو مفاتيح API.
 
 ```bash
-cd degreepath
+cd degreepath-ai
 pip install -r requirements.txt
 python app.py
 ```

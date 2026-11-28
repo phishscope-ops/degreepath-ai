@@ -116,6 +116,8 @@ def add_headers(resp):
     h.setdefault("Referrer-Policy", "no-referrer")
     h.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
     h.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+    # safe subset only: no script/style restrictions (the UI uses inline handlers)
+    h.setdefault("Content-Security-Policy", "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'")
     if request.path.startswith("/api/") or request.path == "/admin":
         h["Cache-Control"] = "no-store"
     elif request.path.endswith((".js", ".css")) and request.args.get("v"):
