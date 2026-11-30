@@ -183,7 +183,7 @@ def catalog():
     sk, jb = {}, {}
     for r in _cached_rows(db, "SELECT cs.catalog_id, s.name, s.name_ar FROM catalog_skills cs "
                               "JOIN skills s ON s.id = cs.skill_id ORDER BY s.name"):
-        sk.setdefault(r["catalog_id"], []).append(r["name_ar"] or r["name"])
+        sk.setdefault(r["catalog_id"], []).append(r["name"])
     for r in _cached_rows(db, "SELECT catalog_id, label FROM catalog_jobs ORDER BY label"):
         jb.setdefault(r["catalog_id"], []).append(r["label"])
     out = []

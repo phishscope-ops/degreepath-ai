@@ -74,7 +74,7 @@ function esc(s) {
 
 function skillChip(s, cls = "") {
   const core = s.importance === 3 ? " core" : "";
-  return `<span class="chip ${cls}${core}" title="${esc(s.name)}">${esc(s.name_ar || s.name)}</span>`;
+  return `<span class="chip ${cls}${core}" title="${esc(s.name_ar || s.name)}" dir="ltr">${esc(s.name)}</span>`;
 }
 
 function matchBar(pct) {
@@ -266,7 +266,7 @@ async function showCourses() {
     const r = await api("/skills/search?q=" + encodeURIComponent(skillQ.value.trim()));
     alive(nav);
     skillBox.innerHTML = r.skills.length
-      ? r.skills.map((s) => `<button class="chipb pickb${s.have ? " on" : ""}" data-sid="${s.id}" ${s.have ? "disabled" : ""}>${s.have ? "✓" : "+"} ${esc(s.name_ar || s.name)} <small>${esc(s.name)}</small></button>`).join("")
+      ? r.skills.map((s) => `<button class="chipb pickb${s.have ? " on" : ""}" data-sid="${s.id}" ${s.have ? "disabled" : ""}>${s.have ? "✓" : "+"} <span dir="ltr">${esc(s.name)}</span></button>`).join("")
       : `<span class="muted">مفيش مهارة بالاسم ده. جرّب كلمة تانية، أو أضف مادة من الأسفل.</span>`;
   }
   skillQ.oninput = () => { clearTimeout(skillTimer); skillTimer = setTimeout(drawSkillResults, 250); };
@@ -276,7 +276,7 @@ async function showCourses() {
     document.getElementById("skillErr").textContent = "";
     try {
       const r = await api("/skills/add", { method: "POST", body: JSON.stringify({ skill_id: Number(b.dataset.sid) }) });
-      document.getElementById("skillMsg").textContent = "اتضافت المهارة: " + (r.skill.name_ar || r.skill.name);
+      document.getElementById("skillMsg").textContent = "اتضافت المهارة: " + r.skill.name;
       await refresh();
       await drawSkillResults();
     } catch (err) {
@@ -295,7 +295,7 @@ async function showCourses() {
     const rows = fac.all.filter((c) => c.department === facDept.value && (fac.year === 5 || c.level === fac.year));
     const groups = {};
     rows.forEach((c) => { const k = fac.year === 5 ? `السنة ${c.level} - ترم ${c.semester}` : `ترم ${c.semester}`; (groups[k] = groups[k] || []).push(c); });
-    facList.innerHTML = Object.keys(groups).map((k) => `<h4 class="stage-title">${esc(k)}</h4>` + groups[k].map((c) => `<label class="facrow"><input type="checkbox" value="${c.id}"> <span class="facinfo"><b>${esc(c.title)}</b>${c.title_en ? ` <span class="muted facen" dir="ltr">${esc(c.title_en)}</span>` : ""}${c.kind === "elective" ? ' <span class="badge">اختياري</span>' : ""}${(c.skills || []).length ? `<span class="facchips">${c.skills.slice(0, 6).map((x) => `<span class="chip">${esc(x)}</span>`).join("")}</span>` : ""}${(c.jobs || []).length ? `<span class="facjobs">وظايف مناسبة: ${c.jobs.slice(0, 4).map(esc).join("، ")}</span>` : ""}</span></label>`).join("")).join("") || '<p class="muted">مفيش مواد.</p>';
+    facList.innerHTML = Object.keys(groups).map((k) => `<h4 class="stage-title">${esc(k)}</h4>` + groups[k].map((c) => `<label class="facrow"><input type="checkbox" value="${c.id}"> <span class="facinfo"><b>${esc(c.title)}</b>${c.title_en ? ` <span class="muted facen" dir="ltr">${esc(c.title_en)}</span>` : ""}${c.kind === "elective" ? ' <span class="badge">اختياري</span>' : ""}${(c.skills || []).length ? `<span class="facchips">${c.skills.slice(0, 6).map((x) => `<span class="chip" dir="ltr">${esc(x)}</span>`).join("")}</span>` : ""}${(c.jobs || []).length ? `<span class="facjobs">وظايف مناسبة: ${c.jobs.slice(0, 4).map(esc).join("، ")}</span>` : ""}</span></label>`).join("")).join("") || '<p class="muted">مفيش مواد.</p>';
   }
   facYears.onclick = (e) => { const b = e.target.closest("[data-y]"); if (!b) return; fac.year = Number(b.dataset.y); facDraw(); };
   facDept.onchange = facDraw;
@@ -426,8 +426,7 @@ function roadmapHTML(r) {
     <h4 class="stage-title">${esc(st.label)}</h4>
     <div class="roadmap">${st.skills.map((sk) => `
       <div class="roadmap-step${sk.have ? " done" : ""}">
-        <div class="step-title">${sk.step}. ${esc(sk.skill_ar || sk.skill)}
-          <span class="muted">(${esc(sk.skill)})</span>
+        <div class="step-title">${sk.step}. <span dir="ltr">${esc(sk.skill)}</span>
           ${sk.have ? '<span class="badge">✔ عندك</span>' : ""}</div>
         ${sk.resources.length
           ? `<ul>${sk.resources.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a> <span class="badge">${esc(x.kind)}</span></li>`).join("")}</ul>`
@@ -504,7 +503,7 @@ async function showJobDetail(jobId) {
           .map(
             (step) => `
         <div class="roadmap-step">
-          <div class="step-title">الخطوة ${step.step}: اتعلم ${esc(step.skill_ar || step.skill)}
+          <div class="step-title">الخطوة ${step.step}: اتعلم <span dir="ltr">${esc(step.skill)}</span>
             <span class="badge">${importanceLabel(step.importance)}</span></div>
           ${
             step.resources.length
@@ -682,7 +681,7 @@ async function showFeedDetail(id) {
   const have = j.matched.map((s) => skillChip(s, "have")).join("") || '<span class="muted">لسه مفيش</span>';
   const steps = j.roadmap.map((st) => `
     <div class="card">
-      <h4>${st.step}. ${esc(st.skill_ar || st.skill)} <span class="muted">(${esc(st.skill)} · ${importanceLabel(st.importance)})</span></h4>
+      <h4>${st.step}. <span dir="ltr">${esc(st.skill)}</span> <span class="muted">(${importanceLabel(st.importance)})</span></h4>
       ${st.courses.length ? st.courses.map((c) => `
         <p>📚 <a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.title)}</a>
         <span class="muted">${esc(c.provider)}${c.duration_min ? " · " + minutesLabel(c.duration_min) : ""}</span> ${freeBadge(c.free)}</p>`).join("")
