@@ -295,7 +295,7 @@ async function showCourses() {
     const rows = fac.all.filter((c) => c.department === facDept.value && (fac.year === 5 || c.level === fac.year));
     const groups = {};
     rows.forEach((c) => { const k = fac.year === 5 ? `السنة ${c.level} - ترم ${c.semester}` : `ترم ${c.semester}`; (groups[k] = groups[k] || []).push(c); });
-    facList.innerHTML = Object.keys(groups).map((k) => `<h4 class="stage-title">${esc(k)}</h4>` + groups[k].map((c) => `<label class="facrow"><input type="checkbox" value="${c.id}"> ${esc(c.title)}${c.kind === "elective" ? ' <span class="badge">اختياري</span>' : ""}</label>`).join("")).join("") || '<p class="muted">مفيش مواد.</p>';
+    facList.innerHTML = Object.keys(groups).map((k) => `<h4 class="stage-title">${esc(k)}</h4>` + groups[k].map((c) => `<label class="facrow"><input type="checkbox" value="${c.id}"> <span class="facinfo"><b>${esc(c.title)}</b>${c.title_en ? ` <span class="muted facen" dir="ltr">${esc(c.title_en)}</span>` : ""}${c.kind === "elective" ? ' <span class="badge">اختياري</span>' : ""}${(c.skills || []).length ? `<span class="facchips">${c.skills.slice(0, 6).map((x) => `<span class="chip">${esc(x)}</span>`).join("")}</span>` : ""}${(c.jobs || []).length ? `<span class="facjobs">وظايف مناسبة: ${c.jobs.slice(0, 4).map(esc).join("، ")}</span>` : ""}</span></label>`).join("")).join("") || '<p class="muted">مفيش مواد.</p>';
   }
   facYears.onclick = (e) => { const b = e.target.closest("[data-y]"); if (!b) return; fac.year = Number(b.dataset.y); facDraw(); };
   facDept.onchange = facDraw;

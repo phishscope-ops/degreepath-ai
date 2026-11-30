@@ -303,3 +303,10 @@ body { background: radial-gradient(1200px 500px at 85% -10%, #e6e8ff 0%, transpa
 .chip { border-radius: 999px; padding: 5px 12px; }
 .sources { margin-top: 16px; background: #f8fafc; }
 .sources a { color: var(--primary); word-break: break-all; }
+
+.facrow { align-items: flex-start; }
+.facinfo { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.facen { font-size: 12px; }
+.facchips { display: flex; flex-wrap: wrap; gap: 4px; }
+.facchips .chip { background: #eef6ff; color: #1d4ed8; border-radius: 10px; padding: 1px 8px; font-size: 11px; }
+.facjobs { font-size: 12px; color: #475569; }

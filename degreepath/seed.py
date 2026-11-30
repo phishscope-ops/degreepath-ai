@@ -516,4 +516,7 @@ def seed_if_empty(db):
     from .seed_v2 import apply_v2
 
     apply_v2(db, skill_id)
+    from .faculty_merge import apply_faculty_merge
+
+    apply_faculty_merge(db)
     db.commit()

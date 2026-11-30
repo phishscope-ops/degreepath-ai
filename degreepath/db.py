@@ -397,6 +397,7 @@ def init_db(app):
                                 ("live_courses", "pricing", "TEXT DEFAULT 'free'"),
                                 ("course_catalog", "department", "TEXT DEFAULT 'ims'"),
                                 ("course_catalog", "kind", "TEXT DEFAULT 'core'"),
+                                ("course_catalog", "title_en", "TEXT DEFAULT ''"),
                                 ("profiles", "department", "TEXT DEFAULT ''")):
             if col not in _table_columns(db, table):
                 db.execute(f"ALTER TABLE {table} ADD COLUMN {col} {ddl}")

@@ -177,10 +177,22 @@ def add_course():
 def catalog():
     db = get_db()
     rows = _cached_rows(
-        db, "SELECT id, title, level, semester, description, department, kind FROM course_catalog "
+        db, "SELECT id, title, title_en, level, semester, description, department, kind FROM course_catalog "
             "ORDER BY department, level, semester, id")
     from .catalog2 import DEPARTMENTS
-    return jsonify({"catalog": [dict(r) for r in rows],
+    sk, jb = {}, {}
+    for r in _cached_rows(db, "SELECT cs.catalog_id, s.name, s.name_ar FROM catalog_skills cs "
+                              "JOIN skills s ON s.id = cs.skill_id ORDER BY s.name"):
+        sk.setdefault(r["catalog_id"], []).append(r["name_ar"] or r["name"])
+    for r in _cached_rows(db, "SELECT catalog_id, label FROM catalog_jobs ORDER BY label"):
+        jb.setdefault(r["catalog_id"], []).append(r["label"])
+    out = []
+    for r in rows:
+        d = dict(r)
+        d["skills"] = sk.get(d["id"], [])
+        d["jobs"] = jb.get(d["id"], [])
+        out.append(d)
+    return jsonify({"catalog": out,
                     "departments": [{"key": k, "label": v} for k, v in DEPARTMENTS]})
 
 
@@ -196,6 +208,16 @@ def _insert_course_from_row(db, user_id, row):
             "INSERT OR IGNORE INTO course_skills (course_id, skill_id) VALUES (?, ?)",
             (cid, s["id"]),
         )
+    # skills listed for this course (faculty file merge), unioned with the NLP result
+    have = {s["id"] for s in skills}
+    for r in db.execute(
+        "SELECT s.id, s.name, s.name_ar FROM catalog_skills cs JOIN skills s ON s.id = cs.skill_id "
+        "WHERE cs.catalog_id = ?", (row["id"],)
+    ).fetchall():
+        if r["id"] not in have:
+            db.execute("INSERT OR IGNORE INTO course_skills (course_id, skill_id) VALUES (?, ?)", (cid, r["id"]))
+            skills.append({"id": r["id"], "name": r["name"], "name_ar": r["name_ar"]})
+            have.add(r["id"])
     return cid, skills
 
 
