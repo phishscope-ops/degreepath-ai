@@ -474,6 +474,11 @@ def _cached_rows(db, sql, args=()):
     if hit and time.time() - hit[0] < _QC_TTL:
         return hit[1]
     rows = [dict(r) for r in db.execute(sql, args).fetchall()]
+    # never cache an empty result: on a fresh database the first request lands while
+    # the initial feed refresh is still filling the tables, and a cached empty page
+    # would hide the new rows for the whole TTL
+    if not rows:
+        return rows
     if len(_QC) > 300:
         _QC.clear()
     _QC[key] = (time.time(), rows)
