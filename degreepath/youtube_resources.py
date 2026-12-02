@@ -229,7 +229,7 @@ def apply_youtube_only(db):
 
     # drop search-link fallbacks from skills that now have a curated link
     db.execute(
-        "DELETE FROM resources WHERE url LIKE '%results?search_query%' AND skill_id IN ("
+        "DELETE FROM resources WHERE url LIKE '%results%search_query%' AND skill_id IN ("
         "SELECT DISTINCT skill_id FROM resources WHERE (url LIKE '%youtube.com%' OR url LIKE '%youtu.be%')"
         " AND url NOT LIKE '%results?search_query%')"
     )
