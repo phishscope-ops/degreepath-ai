@@ -140,6 +140,58 @@ CURATED = {
     "Human Resources": [
         ("د. خالد المحمد: إدارة الموارد البشرية من الألف للياء", "https://www.youtube.com/playlist?list=PL9A2itQYnIRCQnDPnRCXseS8D6vleFZ7X"),
     ],
+    # Batch 2 (Dec 3): link-verified via YouTube oEmbed.
+    "Communication": [
+        ("أحمد سمير: مهارات الإلقاء وفن الخطابة بالعربي", "https://www.youtube.com/playlist?list=PL8ljRGxS_AnrIFIBwz4dt2Uvhkh169yo8"),
+    ],
+    "English": [
+        ("كورس شامل لتعلم الإنجليزية من الصفر للمبتدئين", "https://www.youtube.com/playlist?list=PLRScf6QNM5oUQ_Ylm04pYqr3cCafbyKmQ"),
+    ],
+    "Report Writing": [
+        ("د. محمد حلمي: أساسيات الكتابة العلمية", "https://www.youtube.com/playlist?list=PLgJmbz1SOqfYPCdxj58Vga-X0poW5Tdno"),
+    ],
+    "Problem Solving": [
+        ("Programming Advices: الخوارزميات وحل المشاكل - المستوى الأول", "https://www.youtube.com/playlist?list=PL3X--QIIK-OEUIwbQU79V76RHelBUQKiz"),
+    ],
+    "Testing": [
+        ("TM SQUARE: كورس ISTQB Foundation 4.0", "https://www.youtube.com/playlist?list=PLj5VKaW115t0LT-7DICjHkGuxdTEqFI91"),
+    ],
+    "REST APIs": [
+        ("Coding-Future: شرح ASP.NET Core Web API بالعربي", "https://www.youtube.com/playlist?list=PLPZvv4Sjz6uF--BlonTmN3b1NdC2JdUC8"),
+    ],
+    "Business Analysis": [
+        ("د. محمد سيف: كورس إدارة الأعمال", "https://www.youtube.com/playlist?list=PLb2l66-lkbaGLF0krEfIsHxkdqptgOLBD"),
+    ],
+    "Statistics": [
+        ("شعبة الرياضيات: الاحتمال والإحصاء", "https://www.youtube.com/playlist?list=PLFFWg7B5q_ZDQZI4eDWPRVnVp_rtKygbp"),
+    ],
+    "ERP": [
+        ("الريادة: سلسلة تعلم أودو 15 بالعربي (نظام ERP)", "https://www.youtube.com/playlist?list=PLkSSEAxs3kPUG6E7Bzl_fYIrGIIqzm_9M"),
+    ],
+    "Odoo": [
+        ("الريادة: سلسلة تعلم أودو 15 بالعربي", "https://www.youtube.com/playlist?list=PLkSSEAxs3kPUG6E7Bzl_fYIrGIIqzm_9M"),
+    ],
+    "OOP": [
+        ("Codezilla: البرمجة كائنية التوجه OOP بالعربي", "https://www.youtube.com/playlist?list=PLuXY3ddo_8nzUrgCyaX_WEIJljx_We-c1"),
+    ],
+    "Cloud Computing": [
+        ("Huawei ICT Academy Egypt: كورس الحوسبة السحابية بالعربي", "https://www.youtube.com/playlist?list=PLuNK096Q36cYEKNJo3FNNNM2yOJuDQslC"),
+    ],
+    "Cloud Security": [
+        ("InfosecTrain: كورس أمن السحابة", "https://www.youtube.com/playlist?list=PLOWdy-NBQHJsGVJJ0OpBpxTbPW1v99Y2a"),
+    ],
+    "Financial Analysis": [
+        ("أحمد دحان: التحليل المالي كورس شامل مجاني", "https://www.youtube.com/playlist?list=PLC8mFdlem_idR3cZFhMO3_WBWdp7QWjWV"),
+    ],
+    "Azure": [
+        ("محمد زهدي: Microsoft Azure Fundamentals AZ-900 بالعربي", "https://www.youtube.com/playlist?list=PLDxVq3TlR9y3D61tEq4BbRZ8f5bv2_PFt"),
+    ],
+    "Active Directory": [
+        ("محمد زهدي: Windows Server Administration (MCSA) بالعربي", "https://www.youtube.com/playlist?list=PLDxVq3TlR9y2sMXaL_yLp-r6pUpevgC-w"),
+    ],
+    "Windows Server": [
+        ("محمد الطناني: Windows Server 2022 شرح بالعربي", "https://www.youtube.com/playlist?list=PLLlr6jKKdyK1llkvqlu4DSqtYN46fQo92"),
+    ],
 }
 
 _YT = ("youtube.com", "youtu.be")
@@ -174,6 +226,13 @@ def apply_youtube_only(db):
                     "INSERT INTO resources (skill_id, title, url, kind) VALUES (?, ?, ?, 'video')",
                     (sid, title, url),
                 )
+
+    # drop search-link fallbacks from skills that now have a curated link
+    db.execute(
+        "DELETE FROM resources WHERE url LIKE '%results?search_query%' AND skill_id IN ("
+        "SELECT DISTINCT skill_id FROM resources WHERE (url LIKE '%youtube.com%' OR url LIKE '%youtu.be%')"
+        " AND url NOT LIKE '%results?search_query%')"
+    )
 
     for r in db.execute("SELECT id, name, name_ar FROM skills").fetchall():
         has = db.execute(
