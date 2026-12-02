@@ -429,7 +429,7 @@ function roadmapHTML(r) {
         <div class="step-title">${sk.step}. <span dir="ltr">${esc(sk.skill)}</span>
           ${sk.have ? '<span class="badge">✔ عندك</span>' : ""}</div>
         ${sk.resources.length
-          ? `<ul>${sk.resources.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a> <span class="badge">${esc(x.kind)}</span></li>`).join("")}</ul>`
+          ? `<ul>${sk.resources.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a> <span class="badge">${({video:'يوتيوب',course:'كورس',docs:'شرح',practice:'تمرين'})[x.kind] || esc(x.kind)}</span></li>`).join("")}</ul>`
           : '<p class="muted">ابحث عن كورس مجاني في المهارة دي.</p>'}
       </div>`).join("")}</div>`).join("")}`;
 }
@@ -508,7 +508,7 @@ async function showJobDetail(jobId) {
           ${
             step.resources.length
               ? `<ul>${step.resources
-                  .map((r) => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a> <span class="badge">${esc(r.kind)}</span></li>`)
+                  .map((r) => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a> <span class="badge">${({video:'يوتيوب',course:'كورس',docs:'شرح',practice:'تمرين'})[r.kind] || esc(r.kind)}</span></li>`)
                   .join("")}</ul>`
               : '<p class="muted">ابحث عن كورس مجاني في المهارة دي.</p>'
           }
