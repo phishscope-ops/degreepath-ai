@@ -498,6 +498,42 @@ CURATED.update({
     ],
 })
 
+
+# --- Batch Dec 3 2026 (part 3): English playlists for the ten skills with no
+# trustworthy Arabic course. Chosen and verified the same way (oEmbed + RSS). ---
+CURATED.update({
+    'Endpoint Security (EDR)': [
+        ('Cortex by Palo Alto Networks: Cortex XDR: Complete Endpoint Security', 'https://www.youtube.com/playlist?list=PLBpoVs10QWXJKYqv3ss7ZNdbSUzvKZJh6'),
+    ],
+    'Identity & Access Management': [
+        ('John Savill: SC-300 Study Playlist - Microsoft Identity and Access Administrator', 'https://www.youtube.com/playlist?list=PLlVtbbG169nGj4rfaMUQiKiBZNDlxoo0y'),
+    ],
+    'Phishing Analysis': [
+        ('Blue Team Resources: Unlocking the Secrets of Phishing Email Header Analysis: Th', 'https://www.youtube.com/playlist?list=PLSzJ1wmlmEHwUp54GkJru7fesoW69TRgM'),
+    ],
+    'Scikit-learn': [
+        ('AI with Noor: Scikit-learn Tutorials', 'https://www.youtube.com/playlist?list=PLdF3rLdF4ICSDzmnqIueQDdyODJB8TaA0'),
+    ],
+    'Security Frameworks': [
+        ('Prabh Nair: ISO 27001 Series', 'https://www.youtube.com/playlist?list=PL0hT6hgexlYys_9UWhal1kr9Gkz0ms0sM'),
+    ],
+    'SwiftUI': [
+        ('Stanford Online: Stanford CS193p: iOS Development with SwiftUI', 'https://www.youtube.com/playlist?list=PLoROMvodv4rPHblRXKsJCQs8TLGpiCTrG'),
+    ],
+    'Terraform': [
+        ('Tech IT Easy With Akash: Terraform FULL COURSE ( FREE ) | 🚀Terraform In Marathi ', 'https://www.youtube.com/playlist?list=PL8AsxQwwjuvnm5mU0qVaSS7kkgEtK0lH7'),
+    ],
+    'Threat Hunting': [
+        ('InfosecTrain: Free Threat Hunting Training Videos', 'https://www.youtube.com/playlist?list=PLOWdy-NBQHJudRQL34QlBqKjTW0g28Xa2'),
+    ],
+    'Threat Intelligence': [
+        ('Motasem Hamdan : Cyber Threat Intelligence & Threat Hunting Course Track', 'https://www.youtube.com/playlist?list=PLqM63j87R5p57YgaHGPoX-8pmMAwc9MFc'),
+    ],
+    'Vulnerability Management': [
+        ('Technology Interpreters: Threat and Vulnerability Management Complete Course', 'https://www.youtube.com/playlist?list=PLXUm03U5-5RTAYod1Qj6PEwPTcf-_rHEv'),
+    ],
+})
+
 _YT = ("youtube.com", "youtu.be")
 
 
