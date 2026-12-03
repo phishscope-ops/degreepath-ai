@@ -535,7 +535,7 @@ def apply_youtube_only(db):
     db.execute(
         "DELETE FROM resources WHERE url LIKE '%results%search_query%' AND skill_id IN ("
         "SELECT DISTINCT skill_id FROM resources WHERE (url LIKE '%youtube.com%' OR url LIKE '%youtu.be%')"
-        " AND url NOT LIKE '%results?search_query%')"
+        " AND url NOT LIKE '%results%search_query%')"
     )
 
     for r in db.execute("SELECT id, name, name_ar FROM skills").fetchall():
